@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-    private function own(Task $t): Task { abort_unless($t->user_id === auth()->id(), 404); return $t; }
+    private function own(Task $t): Task { abort_unless((int) $t->user_id === (int) auth()->id(), 404); return $t; }
 
     private function rules(): array
     {
@@ -29,8 +29,10 @@ class TaskController extends Controller
             'focus' => $tasks->whereIn('task_id', $ids),
             'total' => $tasks->count(),
             'done' => $tasks->count() - $open->count(),
-            'upcoming' => $open->sortBy('task_deadline')->take(3),
-            'active' => $open->sortByDesc('task_id')->take(5),
+            'inProgress' => $open->where('task_status', 'In Progress')->count(),
+            'dueSoon' => $open->filter(fn($t) => $t->task_deadline->lte(today()->addDay()))->count(),
+            'upcoming' => $open->sortBy('task_deadline')->take(10),
+            'active' => $open->sortByDesc('task_id'),
         ]);
     }
 
@@ -67,6 +69,18 @@ class TaskController extends Controller
     {
         $this->own($task)->update($r->validate($this->rules()));
         return redirect()->route('tasks.show', $task)->with('ok', 'Task updated');
+    }
+
+    /** Tandai selesai / buka kembali task yang tidak memiliki subtask */
+    public function toggleStatus(Task $task)
+    {
+        $this->own($task);
+        if ($task->subtasks()->exists()) {
+            return back()->with('ok', 'Status follows the subtasks');
+        }
+        $completed = $task->task_status !== 'Completed';
+        $task->update(['task_status' => $completed ? 'Completed' : 'Not Started']);
+        return back()->with('ok', $completed ? 'Task completed' : 'Task reopened');
     }
 
     public function destroy(Task $task)

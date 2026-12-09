@@ -5,7 +5,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
     public function up(): void {
-        Schema::table('users', fn(Blueprint $t) => $t->string('username', 50)->nullable()->unique());
         Schema::create('tb_tasks', function (Blueprint $t) {
             $t->id('task_id');
             $t->foreignId('user_id')->constrained('users')->cascadeOnDelete();
@@ -40,6 +39,5 @@ return new class extends Migration {
         Schema::dropIfExists('tb_daily_focus');
         Schema::dropIfExists('tb_subtasks');
         Schema::dropIfExists('tb_tasks');
-        Schema::table('users', fn(Blueprint $t) => $t->dropColumn('username'));
     }
 };

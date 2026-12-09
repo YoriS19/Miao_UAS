@@ -3,7 +3,7 @@
 <h1>Create a New Task</h1>
 <form class="two" id="cf" method="POST" action="{{ route('tasks.store') }}" novalidate>@csrf
 <div class="card"><div class="fg">@include('tasks._fields',['t'=>null])<div id="drafts" class="fg"></div>
-<div class="acts"><button type="button" class="btn ghost" id="addSub">Add Subtask</button></div>
+<div class="acts"><button type="button" class="btn sage" id="addSub">Add Subtask</button></div>
 <div class="acts"><a class="btn ghost" href="{{ route('dashboard') }}">Cancel</a><button class="btn">Create Task</button></div></div></div>
 <aside class="prev" aria-label="Task preview"><h2>Task Preview</h2><div class="ring" style="--p:0"><span>0%</span></div><b id="pvT"></b><span class="muted" id="pvM"></span><p id="pvD" class="row"></p><span class="muted" id="pvDl"></span><span class="muted" id="pvS"></span></aside>
 </form>

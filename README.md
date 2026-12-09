@@ -1,31 +1,28 @@
-<img src="https://raw.githubusercontent.com/YoriS19/YoriS19/main/assets/banner-miao-uas.svg" width="100%" alt="Miao UAS"/>
+# Miáo — Laravel 13 + MySQL
 
-# 🐱 Miáo
-**Write it. Break it down. Stay focused.**
+Sistem informasi manajemen produktivitas berbasis web (Pemrograman Internet, 26STIE05X020).
 
-Aplikasi untuk mencatat tugas, memecahnya jadi langkah kecil, dan tetap fokus.
+## Kebutuhan
+- PHP 8.5.13 atau lebih baru (minimal 8.4.1, karena composer.lock dibuat dengan PHP 8.5)
+- Composer 2
+- MySQL / MariaDB (bawaan Laragon)
 
-## ✨ Fiture
-- 📝 Tulis tugas
-- 🪴 Pecah jadi langkah kecil
-- 🎯 Tetap fokus
+## Menjalankan di Laragon
+1. Ekstrak folder ini ke `C:\laragon\www\Miao_UAS`.
+2. Buat database kosong bernama `miao_uas` (Laragon > Database).
+3. Buka Terminal Laragon di folder project, lalu jalankan:
+   ```
+   composer install
+   copy .env.example .env
+   php artisan key:generate
+   php artisan migrate
+   php artisan serve
+   ```
+4. Buka http://127.0.0.1:8000
 
-## 🛠️ Tech Stack
-PHP
-
-# Miáo (Laravel + Blade + MySQL)
-
-1. Buat folder kosong `Miao_UAS`, buka terminal di dalamnya, jalankan: `composer create-project laravel/laravel .`
-2. Ekstrak zip ini ke folder yang sama, pilih **Replace** kalau ditanya.
-3. Salin folder `img/` dari project lama ke `public/img/`.
-4. Buat database MySQL kosong bernama `miao_uas` (XAMPP/Laragon > phpMyAdmin).
-5. Edit `.env`:
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=miao_uas
-   DB_USERNAME=root
-   DB_PASSWORD=
-   SESSION_EXPIRE_ON_CLOSE=true
-6. `php artisan migrate`
-7. `php artisan serve` lalu buka http://127.0.0.1:8000
+## Catatan
+- Zona waktu aplikasi: `Asia/Makassar` (atur lewat `APP_TIMEZONE` di `.env`).
+- Session dan cache memakai driver `file`.
+- Login dibatasi 5 percobaan per menit.
+- Untuk hosting: `APP_ENV=production`, `APP_DEBUG=false`, lalu `php artisan migrate --force`
+  dan `php artisan config:cache`.

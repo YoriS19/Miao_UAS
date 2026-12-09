@@ -6,7 +6,11 @@
 <div class="acts"><button type="button" class="btn ghost" data-open="editTask">Edit</button>
 <form method="POST" action="{{ route('tasks.destroy',$task) }}" data-confirm="Delete this task and its subtasks?">@csrf @method('DELETE')<button class="btn dark">Delete</button></form></div></div>
 @if($task->task_description)<p class="row">{{ $task->task_description }}</p>@endif
-<div class="row"><b>Progress</b><span class="muted">{{ $done }} / {{ $subs->count() }} subtasks completed</span><div class="prog"><div class="bar"><i data-w="{{ $task->progress }}"></i></div><span class="pct">{{ $task->progress }}%</span></div></div>
+<div class="row"><b>Progress</b>
+@if($subs->isEmpty())
+<div class="item"><span class="muted">No subtasks · Status: {{ $task->task_status }}</span>
+<form method="POST" action="{{ route('tasks.status',$task) }}">@csrf @method('PATCH')<button class="btn sm {{ $task->task_status==='Completed'?'ghost':'green' }}">{{ $task->task_status==='Completed'?'Reopen task':'Mark as completed' }}</button></form></div>
+@else<span class="muted">{{ $done }} / {{ $subs->count() }} subtasks completed</span>@endif<div class="prog"><div class="bar"><i data-w="{{ $task->progress }}"></i></div><span class="pct">{{ $task->progress }}%</span></div></div>
 </section>
 <section class="card row"><div class="item"><div><h2>Your Steps</h2><span class="muted">Drag the ⋮⋮ handle to reorder</span></div><button type="button" class="btn" data-open="addSub">Add Subtask</button></div>
 <ul class="list" id="steps" data-url="{{ route('subtasks.reorder',$task) }}">

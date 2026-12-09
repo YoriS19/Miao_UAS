@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -28,7 +27,7 @@ class AuthController extends Controller
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:6',
         ], ['unique' => 'Username or email is already used.', 'min' => 'Password must be at least 6 characters.']);
-        User::create(['name' => $d['username'], 'password' => Hash::make($d['password'])] + $d);
+        User::create(['name' => $d['username']] + $d); // password di-hash otomatis oleh cast 'hashed' di model User
         return redirect()->route('login')->with('ok', 'Account created. Please login.');
     }
 

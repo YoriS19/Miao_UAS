@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class SubtaskController extends Controller
 {
-    private function ownTask(Task $t): Task { abort_unless($t->user_id === auth()->id(), 404); return $t; }
+    private function ownTask(Task $t): Task { abort_unless((int) $t->user_id === (int) auth()->id(), 404); return $t; }
     private function ownSub(Subtask $s): Subtask { $this->ownTask($s->task); return $s; }
 
     public function store(Request $r, Task $task)
@@ -44,6 +44,7 @@ class SubtaskController extends Controller
     public function reorder(Request $r, Task $task)
     {
         $this->ownTask($task);
+        $r->validate(['order' => 'array', 'order.*' => 'integer']);
         foreach ($r->input('order', []) as $i => $id) {
             Subtask::where('task_id', $task->task_id)->where('subtask_id', $id)->update(['subtask_position' => $i + 1]);
         }
