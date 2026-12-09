@@ -4,7 +4,7 @@ services:
         build:
             context: .
             dockerfile: docker/php/Dockerfile
-        container_name: laravel_backend
+        container_name: backend_miao
         restart: unless-stopped
         env_file:
             - ./miao.env
@@ -20,7 +20,7 @@ services:
         build:
             context: .
             dockerfile: docker/nginx/Dockerfile
-        container_name: laravel_nginx
+        container_name: nginx_miao
         restart: unless-stopped
         ports:
             - '81:81'
