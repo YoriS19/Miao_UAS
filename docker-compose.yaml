@@ -22,8 +22,6 @@ services:
             dockerfile: docker/nginx/Dockerfile
         container_name: nginx_miao
         restart: unless-stopped
-        ports:
-            - '81:81'
         volumes:
             - miao_storage:/var/www/html/storage:ro
             - /opt/env/ssl/origin.pem:/etc/ssl/origin.pem:ro
