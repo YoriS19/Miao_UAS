@@ -1,0 +1,55 @@
+services:
+    backend:
+        image: local/backend-miao
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+        container_name: laravel_backend
+        restart: unless-stopped
+        env_file:
+            - ./miao.env
+        volumes:
+            - miao_storage:/var/www/html/storage
+        depends_on:
+            - mysql
+        networks:
+            - backend-network
+
+    nginx:
+        image: local/miao-nginx
+        build:
+            context: .
+            dockerfile: docker/nginx/Dockerfile
+        container_name: laravel_nginx
+        restart: unless-stopped
+        ports:
+            - '81:81'
+        volumes:
+            - miao_storage:/var/www/html/storage:ro
+            - /opt/env/ssl/origin.pem:/etc/ssl/origin.pem:ro
+            - /opt/env/ssl/origin.key:/etc/ssl/origin.key:ro
+        depends_on:
+            - backend
+        networks:
+           - backend-network
+           - nginx-network
+
+    mysql:
+        image: mysql:8.4
+        container_name: laravel_mysql
+        restart: unless-stopped
+        env_file:
+            - ./mysql.env
+        volumes:
+            - miao_data:/var/lib/mysql
+        networks:
+            - backend-network
+
+volumes:
+    miao_data:
+    miao_storage:
+
+networks:
+    backend-network:
+    nginx-network:
+        external: true

@@ -1,0 +1,28 @@
+name: Backend Deployment
+
+on:
+    push:
+        branches: ['main', 'master']
+
+jobs:
+    deploy:
+        name: Deploy Laravel to VPS
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Deploy via SSH
+              uses: appleboy/ssh-action@v1.2.2
+              with:
+                  host: ${{ secrets.VPS_HOST }}
+                  username: ${{ secrets.VPS_USER }}
+                  key: ${{ secrets.VPS_SSH_KEY }}
+                  script_stop: true
+                  script: |
+                      cd prognet_C_klp_04
+                      git reset --hard
+                      git pull origin
+                      sudo cp /opt/env/mysql.env mysql.env
+                      sudo cp /opt/env/miao.env miao.env
+                      sudo docker compose -f backend-compose.yaml up -d --build
+                      sudo docker compose -f backend-compose.yaml restart nginx
+                      sudo docker compose -f backend-compose.yaml exec -T -u www-data backend php artisan migrate --force
