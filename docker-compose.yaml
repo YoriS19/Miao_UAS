@@ -47,6 +47,8 @@ services:
         image: phpmyadmin/phpmyadmin
         container_name: miao_phpmyadmin
         restart: unless-stopped
+        ports:
+            - "81:80"
         env_file:
             - ./phpadmin.env
         depends_on:
