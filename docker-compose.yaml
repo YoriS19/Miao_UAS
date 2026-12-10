@@ -49,6 +49,7 @@ services:
         restart: unless-stopped
         ports:
             - "81:80"
+            
         env_file:
             - ./phpadmin.env
         depends_on:
