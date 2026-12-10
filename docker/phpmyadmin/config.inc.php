@@ -29,8 +29,9 @@ $i++;
 $cfg['Servers'][$i]['auth_type'] = 'cookie';
 /* Server parameters */
 $cfg['Servers'][$i]['host'] = getenv('PMA_HOST') ?: 'mysql';
-$cfg['Servers'][$i]['compress'] = getenv('PMA_PORT')  | '3306';
+$cfg['Servers'][$i]['compress'] = getenv('PMA_PORT')  ?: '3306';
 $cfg['Servers'][$i]['AllowNoPassword'] = false;
+$cfg['Servers'][$i]['PmaAbsoluteUri'] = getenv('PMA_ABSOLUTE_URI') ?: 'http://localhost';
 
 /**
  * phpMyAdmin configuration storage settings.
