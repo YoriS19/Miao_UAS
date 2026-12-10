@@ -23,6 +23,7 @@ jobs:
                       git pull origin
                       sudo cp /opt/env/mysql.env mysql.env
                       sudo cp /opt/env/miao.env miao.env
+                      sudo cp /opt/env/miao.env phpadmin.env
                       sudo docker compose  up -d --build
                       sudo docker compose  restart nginx
                       sudo docker compose  exec -T -u www-data backend php artisan migrate --force

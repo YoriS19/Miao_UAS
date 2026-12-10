@@ -43,6 +43,19 @@ services:
         networks:
             - backend-network
 
+    phpmyadmin:
+        image: phpmyadmin/phpmyadmin
+        container_name: miao_phpmyadmin
+        restart: unless-stopped
+        env_file:
+            - ./phpadmin.env
+        depends_on:
+            - mysql
+        networks:
+            - backend-network
+            - nginx-network
+        volumes:
+            - ./docker/phpmyadmin/config.inc.php:/etc/phpmyadmin/config.inc.php:ro
 volumes:
     miao_data:
     miao_storage:
